@@ -1,4 +1,4 @@
-## Step 0: The big picture (2026-12-28)
+## Step 0: The big picture
 - Done: Learned what dbt is and where it fits
 - Decisions: Use dbt Core with DuckDB
 - Files created/changed: None
@@ -8,7 +8,7 @@
   worked out automatically.
 - Next step: Step 1, setup
 
-## Step 1: Setup (2026-12-28 to 2026-12-29)
+## Step 1: Setup 
 - Done: Installed dbt, set up Git and GitHub, connected dbt to
   DuckDB. dbt debug passes.
 - Decisions: Stay on dbt Core v1 (1.12.8). Keep profiles.yml in the
@@ -21,7 +21,7 @@
   the setup and builds nothing.
 - Next step: Step 2, run the jaffle_shop sample project
 
-## 2026-12-29: Step 2, jaffle_shop sample project
+## Step 2: jaffle_shop sample project
 
 **Done**
 - Cloned dbt's jaffle_shop_duckdb sample and ran it: 28 of 28 steps passed (3 seeds, 5 models, 20 tests)
