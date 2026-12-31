@@ -49,3 +49,39 @@
 
 **Next step**
 - Step 3: write my own models, source(), staging and marts, lineage graph
+
+## Step 3: Models, ref() and the DAG (2026-12-30)
+- Done: Declared a source, wrote a staging model and a mart, tried an
+  ephemeral model, generated the docs site and read the lineage graph
+- Decisions: Practised in the jaffle_shop sample, so the public repo
+  stays clean until the crash data in Step 5
+- Files created/changed (in jaffle_shop_duckdb): load_reviews.py,
+  models/staging/sources.yml, models/staging/stg_reviews.sql,
+  models/customer_reviews.sql
+- Problems solved: "No module named duckdb" (venv was not on).
+  "Source not found" (sources.yml was saved incorrectly)
+- Concepts learned: source() is for tables dbt did not create, ref() is
+  for models and seeds. Staging cleans, marts join and summarise. Views
+  save a query, tables save rows, ephemeral models are pasted in as a
+  CTE. Lineage shows what a problem affects. dbt builds a new table
+  under a temp name, then swaps it in.
+- Explained but not built yet: incremental models
+- Next step: Step 4, tests and documentation
+
+## Step 4: Tests and documentation (2026-12-31)
+- Done: Added all four built-in tests, broke one on purpose and read the
+  failure, wrote my own SQL test, added descriptions and viewed them in
+  the docs site. Final build: PASS=9
+- Decisions: Kept practising in the jaffle_shop sample, so the public
+  repo stays clean until the crash data in Step 5
+- Files created/changed (in jaffle_shop_duckdb): load_reviews.py,
+  models/staging/reviews.yml, models/customer_reviews.yml,
+  tests/assert_all_reviews_counted.sql
+- Problems solved: relationships test pointed at its own table, so it
+  would always pass. coalesce needed a 0 as its second value
+- Concepts learned: A test is a query that looks for bad rows, and no
+  rows means a pass. dbt run doesn't check the data, dbt build does.
+  If a staging test fails, the marts after it are skipped and keep their
+  old data. relationships catches rows an inner join would silently
+  drop. A singular test is my own SQL in the tests/ folder
+- Next step: Step 5, my own project on the crash data
